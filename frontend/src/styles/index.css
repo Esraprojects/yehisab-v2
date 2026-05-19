@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+Ethiopic:wght@400;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold:#C8860A; --gold-lt:#F0C060; --gold-dk:#7A5006;
+  --eth:#1A6B2A; --parch:#F5EDD6; --ink:#1C1208; --cream:#FDFAF3;
+}
+
+* { box-sizing:border-box; }
+html,body { height:100%; overflow-x:hidden; }
+body { background:var(--cream); color:var(--ink); font-family:'DM Sans',sans-serif; }
+
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 47px,rgba(200,134,10,.04) 47px,rgba(200,134,10,.04) 48px),
+    repeating-linear-gradient(90deg,transparent,transparent 47px,rgba(200,134,10,.04) 47px,rgba(200,134,10,.04) 48px);
+}
+
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:#D4B870; border-radius:3px; }
+
+.eth-stripe {
+  height:5px;
+  background: repeating-linear-gradient(90deg,
+    #1A6B2A 0,#1A6B2A 33.3%,
+    #C8860A 33.3%,#C8860A 66.6%,
+    #B22222 66.6%,#B22222 100%
+  );
+  border-radius:3px;
+}
+
+.card { @apply bg-cream rounded-2xl border border-parch-dk shadow-sm; }
+.btn-gold { @apply bg-gold text-ink font-medium rounded-xl px-5 py-2.5 hover:bg-gold-dk active:scale-95 transition-all duration-150 cursor-pointer; }
+.btn-ink  { @apply bg-ink text-gold-lt font-medium rounded-xl px-5 py-2.5 hover:bg-ink2 active:scale-95 transition-all duration-150 cursor-pointer; }
+.btn-outline { @apply border border-parch-dk text-ink2 font-medium rounded-xl px-4 py-2.5 hover:border-gold/40 hover:bg-parch active:scale-95 transition-all duration-150 cursor-pointer; }
+.btn-eth { @apply bg-eth text-white font-medium rounded-xl px-5 py-2.5 hover:bg-eth-dk active:scale-95 transition-all duration-150 cursor-pointer; }
+.btn-danger { @apply bg-ethr/10 border border-ethr/30 text-ethr-dk rounded-xl px-4 py-2.5 hover:bg-ethr-lt active:scale-95 transition-all duration-150 cursor-pointer; }
+
+.qemer-prose p { margin-bottom:0.5rem; line-height:1.75; }
+.qemer-prose strong { color:var(--gold-dk); font-weight:600; }
+.qemer-prose ul { margin-left:1.25rem; list-style:disc; }
+.qemer-prose ol { margin-left:1.25rem; list-style:decimal; }
+.qemer-prose li { margin-bottom:0.25rem; }
+
+.game-bg {
+  background: radial-gradient(ellipse at 50% 0%, rgba(200,134,10,.12) 0%, transparent 70%),
+              radial-gradient(ellipse at 0% 100%, rgba(26,107,42,.08) 0%, transparent 60%),
+              #FDFAF3;
+}
+
+@keyframes countUp {
+  from { transform:translateY(8px); opacity:0; }
+  to   { transform:translateY(0); opacity:1; }
+}
+.count-up { animation: countUp 0.4s ease; }
+
+.neon-gold { text-shadow: 0 0 8px #C8860A, 0 0 20px #F0C060; }
